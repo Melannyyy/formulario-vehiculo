@@ -1,0 +1,7 @@
+{
+  "name": "formulario-vehiculo",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

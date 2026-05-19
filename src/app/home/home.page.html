@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro de Vehículo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <form [formGroup]="vehiculoForm" (ngSubmit)="registrarVehiculo()">
+    
+    <ion-item lines="floating">
+      <ion-input 
+        label="Marca" 
+        labelPlacement="floating" 
+        formControlName="marca" 
+        placeholder="Ej: Toyota">
+      </ion-input>
+    </ion-item>
+    <div class="error-container" *ngIf="vehiculoForm.get('marca')?.touched && vehiculoForm.get('marca')?.invalid">
+      <ion-text color="danger" *ngIf="vehiculoForm.get('marca')?.errors?.['required']">
+        * La marca es requerida.
+      </ion-text>
+    </div>
+
+    <ion-item lines="floating">
+      <ion-input 
+        label="Año" 
+        labelPlacement="floating" 
+        formControlName="anio" 
+        type="text" 
+        maxlength="4"
+        placeholder="Ej: 2024">
+      </ion-input>
+    </ion-item>
+    <div class="error-container" *ngIf="vehiculoForm.get('anio')?.touched && vehiculoForm.get('anio')?.invalid">
+      <ion-text color="danger" *ngIf="vehiculoForm.get('anio')?.errors?.['required']">
+        * El año es requerido.
+      </ion-text>
+      <ion-text color="danger" *ngIf="vehiculoForm.get('anio')?.errors?.['pattern'] || vehiculoForm.get('anio')?.errors?.['minlength']">
+        * Debe ser un número de 4 dígitos.
+      </ion-text>
+    </div>
+
+    <ion-item lines="floating">
+      <ion-input 
+        label="Placa" 
+        labelPlacement="floating" 
+        formControlName="placa" 
+        placeholder="Ej: ABC1234"
+        style="text-transform: uppercase;">
+      </ion-input>
+    </ion-item>
+    <div class="error-container" *ngIf="vehiculoForm.get('placa')?.touched && vehiculoForm.get('placa')?.invalid">
+      <ion-text color="danger" *ngIf="vehiculoForm.get('placa')?.errors?.['required']">
+        * La placa es requerida.
+      </ion-text>
+      <ion-text color="danger" *ngIf="vehiculoForm.get('placa')?.errors?.['pattern']">
+        * Formato inválido (Ej: ABC1234).
+      </ion-text>
+    </div><div class="ion-padding-top">
+  <ion-button 
+    type="submit" 
+    expand="block" 
+    [disabled]="vehiculoForm.invalid"
+    (click)="registrarVehiculo()"> Registrar Vehículo
+  </ion-button>
+</div>
+
+   
